@@ -143,7 +143,9 @@
     "Turn on order alerts": "فعّل تنبيهات الطلبات",
     "Turn on the alerts": "فعّل التنبيهات",
     "Type it again": "اكتبها مرة أخرى",
-    "Type the setup code that was added on the server, then choose the password. 10 characters or more.": "اكتب رمز الإعداد الذي أُضيف على السيرفر، ثم اختر كلمة السر. 10 أحرف أو أكثر.",
+    "This password is easy to guess: it is common, or it is only the store’s name. Choose another.": "كلمة السر هذه سهلة التخمين: شائعة، أو اسم المتجر فقط. اختر غيرها.",
+    "Add at least one letter to the password.": "أضف حرفاً واحداً على الأقل إلى كلمة السر.",
+    "Type the setup code that was added on the server, then choose the password. 10 characters or more, including a letter.": "اكتب رمز الإعداد الذي أُضيف على السيرفر، ثم اختر كلمة السر. 10 خانات أو أكثر، فيها حرف واحد على الأقل.",
     "Under API Keys create a key with \"Sending access\", copy it, and paste it here.": "من API Keys أنشئ مفتاحًا بصلاحية «Sending access» وانسخه، ثم الصقه هنا.",
     "Use a password of 10 characters or more.": "استخدم كلمة سر من 10 أحرف أو أكثر.",
     "With a domain, add it under Domains in Resend. When it reads Verified, use an address on it as the sender.": "ومع نطاق، أضفه من Domains في Resend. عندما تصبح حالته Verified، استخدم عنوانًا عليه كمرسل.",
@@ -155,7 +157,7 @@
   };
   const FAILED = {
     network: 'No connection to the site. Check the internet and try again.', server: 'The site could not finish this. Try again in a minute.', locked: 'Too many tries. Wait 15 minutes, then try again.',
-    'bad-password': 'The password is not right.', 'bad-code': 'The setup code is not right.', 'password-short': 'Use a password of 10 characters or more.', 'already-setup': 'A password was already made. Sign in with it.', 'not-configured': 'The setup code has not been added on the server yet. See the guide.',
+    'bad-password': 'The password is not right.', 'bad-code': 'The setup code is not right.', 'password-short': 'Use a password of 10 characters or more.', 'password-letter': 'Add at least one letter to the password.', 'password-common': 'This password is easy to guess: it is common, or it is only the store’s name. Choose another.', 'already-setup': 'A password was already made. Sign in with it.', 'not-configured': 'The setup code has not been added on the server yet. See the guide.',
     'bad-token': 'The bot token is not right. Copy it again from BotFather.', 'bad-chat': 'The bot cannot write to this chat. Open the bot, press Start, then try again.', busy: 'Telegram asks to wait a little. Try again in a minute.', 'other-reader': 'Another program reads this bot. Type the chat number yourself.', unreachable: 'Telegram did not answer. Try again in a minute.',
     conflict: 'This was changed in another window. Reload the page.', 'changed-elsewhere': 'This was changed in another window. Reload the page.',
     'push-service': 'This browser gave an address its alert service does not accept. Try Chrome, Edge, Firefox or Safari.', 'push-full': 'Five devices already receive alerts. Remove one first.', 'push-gone': 'This device is no longer on the list. Turn the alerts on again.', 'push-asked': 'The device did not allow alerts. Press the button again and choose Allow.', 'push-blocked': 'Alerts from this site are blocked on this device. Allow them in its settings.', 'push-down': 'The alert service did not answer. Try again in a minute.', 'push-refused': 'The alert service refused the alert. Turn the alerts off here, then on again.',
@@ -385,7 +387,7 @@
     gate.again = signIn;
   }
   function makePassword(error = '') {
-    card(`<h1>${t('Make the admin password')}</h1><p class="muted">${t('Type the setup code that was added on the server, then choose the password. 10 characters or more.')}</p>${box('code', 'Setup code', 'off')}${box('password', 'New password', 'new-password')}${box('again', 'Type it again', 'new-password')}<button class="btn btn-main" type="submit">${t('Make the password')}</button>`, error);
+    card(`<h1>${t('Make the admin password')}</h1><p class="muted">${t('Type the setup code that was added on the server, then choose the password. 10 characters or more, including a letter.')}</p>${box('code', 'Setup code', 'off')}${box('password', 'New password', 'new-password')}${box('again', 'Type it again', 'new-password')}<button class="btn btn-main" type="submit">${t('Make the password')}</button>`, error);
     gate.send = async (f) => {
       if (f.password.value !== f.again.value) return { ok: false, say: t('The two passwords are not the same.') };
       if ([...f.password.value].length < 10) return { ok: false, error: 'password-short' };

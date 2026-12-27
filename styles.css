@@ -18,7 +18,7 @@
 .t-pale{--base:#bec8eb;--deep:#001fed;--pale:#fff;--spark:#000;--on:#000}
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Aqsa',system-ui,'Segoe UI',Tahoma,sans-serif;font-size:calc(16px*var(--fs));line-height:1.7;font-weight:450;overflow-x:hidden}
 h1,h2,h3{margin:0;line-height:1.2;font-weight:700;text-wrap:balance}
 [lang=en] h1,[lang=en] h2,[lang=en] h3{letter-spacing:-.015em}
@@ -597,15 +597,15 @@ aside.panel{position:sticky;top:100px}
 @media (max-width:899px){
   .only-mobile{display:inline-grid!important}
   .only-desktop{display:none!important}
-  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom));font-size:calc(15px*var(--fs))}
   .wrap{width:min(1320px,100% - 32px)}
   .bar-long{display:none}.bar-short{display:inline}
   .strip{justify-content:space-between;gap:10px;min-height:40px;padding:4px 16px;font-size:calc(13.5px*var(--fs));line-height:1.35}
   .top-in{gap:4px;min-height:62px}
   .top-in>.icon-btn:first-child{margin-inline-start:-10px}
   .top-tools{margin-inline-start:auto;gap:0;margin-inline-end:-10px}
-  .logo .logo-mark{width:46px;height:46px}
-  .logo-words{width:68px;height:auto}
+  .logo .logo-mark{width:40px;height:40px}
+  .logo-words{width:58px;height:auto}
   .dock{position:fixed;inset:auto 0 0;z-index:70;display:grid!important;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--line)}
   .dock a{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:63px;font-size:calc(13px*var(--fs));font-weight:600;line-height:1.35;text-decoration:none}
   .dock a[aria-current]{color:var(--brand);font-weight:700;box-shadow:inset 0 4px var(--brand)}
@@ -619,53 +619,65 @@ aside.panel{position:sticky;top:100px}
   .scene-pic img{filter:drop-shadow(0 14px 16px rgba(0,0,0,.34))}
   .hero-copy{padding-bottom:16px;min-height:var(--copy-h,0px)}
   .scene-copy{align-self:end;width:100%}
-  .scene-name{max-width:none;font-size:calc(clamp(27px,8.2vw,40px)*var(--fs))}
-  .scene-gift{margin-top:4px;font-size:calc(15px*var(--fs));font-weight:600;line-height:1.5}
+  .scene-name{max-width:none;font-size:calc(clamp(23px,6.8vw,34px)*var(--fs))}
+  .scene-gift{margin-top:4px;font-size:calc(14px*var(--fs));font-weight:600;line-height:1.5}
   .lockup{margin:10px 0 12px}
-  .lockup .amount b{font-size:calc(clamp(50px,15vw,72px)*var(--fs))}
+  .lockup .amount b{font-size:calc(clamp(42px,12.5vw,60px)*var(--fs))}
   .lockup-plate{padding:7px 22px 3px}
   .lockup-tag{padding:2px 16px}
   .hero-btns .btn{flex:1 1 auto}
-  .hero .btn-lg{min-height:50px;padding:10px 18px;font-size:calc(16px*var(--fs))}
+  .hero .btn-lg{min-height:48px;padding:10px 16px;font-size:calc(15px*var(--fs))}
   .hero-nav{margin-inline:-16px}
   .hero-tab{justify-content:center;min-height:60px;padding:6px 4px 9px}
   .tab-pic{width:44px;height:44px}
   .tab-name{display:none}
   .hero-pause{width:46px}
 
-  .facts-in{grid-template-columns:1fr 1fr;gap:20px 16px;padding-block:24px}
+  .facts-in{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6em),1fr));gap:18px 16px;padding-block:22px}
   .fact{gap:10px}
   .fact>.ic{width:24px;height:24px}
-  .fact b{font-size:calc(16px*var(--fs))}
-  .fact span{font-size:calc(14.5px*var(--fs))}
+  .fact b{font-size:calc(15px*var(--fs))}
+  .fact span{font-size:calc(13.5px*var(--fs))}
+  .fact a{font-size:calc(15.5px*var(--fs))}
   .sec{padding-block:56px}
-  .sec-head{margin-bottom:22px;flex-wrap:wrap;gap:14px}
-  .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(150px,44vw,250px)}
+  .sec-head{margin-bottom:20px;flex-wrap:wrap;gap:12px}
+  .sec-head h2,.real-copy h2,.fb-head h2{font-size:calc(25px*var(--fs))}
+  .sec-head p{margin-top:6px;font-size:calc(15px*var(--fs))}
+  /* Category tiles: words on top and the picture in its own band under them, so they can never meet, whatever
+     the width or the reader's text size. The two wide tiles keep the words on one half and the picture on the other. */
+  .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
   .tile-0,.tile-1{grid-area:auto/span 2}
-  .tile-0{grid-row:span 1;height:clamp(200px,58vw,330px)}
-  .mosaic{grid-auto-rows:auto}
-  .tile{min-height:clamp(160px,45vw,250px)}
-  .tile-words{padding:14px 16px}
-  .tile-words i{font-size:calc(15px*var(--fs))}
-  .tile-words b{font-size:calc(19px*var(--fs))}
-  .tile-pic,.tile-shape{height:54%}
-  .tile-1 .tile-pic,.tile-1 .tile-shape{height:84%}
-  .tile-0 .tile-shape{width:50%;height:90%}
-  .tile-1 b{font-size:calc(24px*var(--fs))}.tile-0 b{font-size:calc(30px*var(--fs))}
-  .tile-0 .tile-pic{height:100%;bottom:-12%;width:50%}
+  .tile{--pic:clamp(76px,23vw,128px);display:flex;min-height:clamp(150px,42vw,236px)}
+  .tile-0{min-height:clamp(190px,55vw,310px)}
+  .tile-in{position:relative;inset:auto;flex:1;min-width:0;display:flex;flex-direction:column}
+  .tile-words{flex:none;padding:12px 14px 8px}
+  .tile-words b{font-size:calc(17px*var(--fs))}
+  .tile-words i{display:block;font-size:calc(13.5px*var(--fs));line-height:1.5}
+  .tile-pic{position:relative;inset:auto;flex:none;align-self:flex-end;width:76%;height:var(--pic);margin:auto 12px 12px}
+  .tile-shape{inset-inline-end:12px;bottom:12px;width:76%;height:var(--pic)}
+  .tile-0 .tile-in,.tile-1 .tile-in{display:grid;grid-template-columns:auto minmax(30%,1fr);grid-template-rows:minmax(0,1fr)}
+  .tile-0 .tile-words,.tile-1 .tile-words{grid-area:1/1;min-width:0;overflow-wrap:anywhere}
+  .tile-0 .tile-pic,.tile-1 .tile-pic,.tile-0 .tile-shape,.tile-1 .tile-shape{position:absolute;grid-area:1/2;margin:0}
+  .tile-1 .tile-pic,.tile-1 .tile-shape{inset-inline-end:16px;bottom:8%;width:calc(100% - 22px);height:84%}
+  .tile-0 .tile-shape{inset-inline-end:12%;bottom:3%;width:76%;height:90%}
+  .tile-0 .tile-pic{inset-inline-end:8%;bottom:-12%;width:84%;height:100%}
+  .tile-1 b{font-size:calc(21px*var(--fs))}.tile-0 b{font-size:calc(25px*var(--fs))}
   .grid{grid-template-columns:1fr 1fr;gap:28px 14px}
   .grid-slide{display:flex;gap:14px;margin-inline:-16px;padding:0 16px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px}
   .grid-slide .card{flex:0 0 min(66vw,280px);scroll-snap-align:start}
-  .card-name{font-size:calc(17px*var(--fs))}
-  .card-sub{font-size:calc(14.5px*var(--fs))}
-  .plate .amount b{font-size:calc(22px*var(--fs))}
+  .card-name{font-size:calc(15.5px*var(--fs))}
+  .card-sub{font-size:calc(13.5px*var(--fs))}
+  .plate .amount b{font-size:calc(19px*var(--fs))}
   .card-buy{padding-inline:10px}
   .card-pic{inset:19% 11% 8%;height:73%}
   .field-sort>span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .pd-page{padding-top:8px}
   .shelf{padding-block:50px}
   .shelf-copy{display:block}
-  .shelf-copy p{margin:10px 0 16px;font-size:calc(17px*var(--fs))}
+  .shelf h2{font-size:calc(22px*var(--fs))}
+  .shelf h2 .amount b{font-size:calc(92px*var(--fs))}
+  .shelf h2 .amount small{font-size:calc(20px*var(--fs))}
+  .shelf-copy p{margin:10px 0 16px;font-size:calc(15px*var(--fs))}
   .shelf-row{gap:0;margin-inline:-16px;padding:22px calc(50vw - 27vw) 30px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;border-bottom-width:8px}
   .shelf-row::-webkit-scrollbar{display:none}
   .case{flex:0 0 54vw;max-width:none;margin:0;scroll-snap-align:center}
@@ -674,11 +686,13 @@ aside.panel{position:sticky;top:100px}
   .case.is-mid .case-add{transform:none}
   .real-in{grid-template-columns:1fr;gap:26px}
   .real-pic{padding:20px}
-  .real-copy p{margin-top:12px;font-size:calc(16.5px*var(--fs))}
-  .fb-head{flex-direction:column;align-items:stretch;gap:18px;margin-bottom:22px}
+  .real-copy p{margin-top:12px;font-size:calc(15px*var(--fs))}
+  .fb-head{flex-direction:column;align-items:stretch;gap:16px;margin-bottom:20px}
+  .fb-head p{font-size:calc(16px*var(--fs))}
+  .fb-head p b{font-size:calc(22px*var(--fs))}
   .post{flex-basis:58vw}
   .branch{grid-template-columns:1fr;padding:26px 22px}
-  .branch-phone{font-size:calc(clamp(38px,12vw,56px)*var(--fs))}
+  .branch-phone{font-size:calc(clamp(30px,9.4vw,44px)*var(--fs))}
   .branch-btns .btn{flex:1 1 auto}
   .campaign-in{grid-template-columns:1fr}
   .campaign-left{justify-self:start}
@@ -692,9 +706,9 @@ aside.panel{position:sticky;top:100px}
   .pd-media{position:relative;top:0;aspect-ratio:auto;height:min(90vw,33svh)}
   .crumbs{margin-bottom:8px}
   .pd-price{margin:12px 0}
-  .pd-brand{margin-top:2px;font-size:calc(16px*var(--fs))}
-  .pd-info h1{font-size:calc(clamp(25px,7vw,34px)*var(--fs))}
-  .pd-price .plate .amount b{font-size:calc(46px*var(--fs))}
+  .pd-brand{margin-top:2px;font-size:calc(15px*var(--fs))}
+  .pd-info h1{font-size:calc(clamp(22px,6.2vw,30px)*var(--fs))}
+  .pd-price .plate .amount b{font-size:calc(40px*var(--fs))}
   .pd-buy .btn{padding-inline:14px}
   .related{margin-top:56px}
   .bag{grid-template-columns:1fr;gap:26px}
@@ -705,10 +719,11 @@ aside.panel{position:sticky;top:100px}
   .foot{padding-block:44px 30px}
   .foot-grid{gap:30px 20px}
   .foot-brand{grid-column:1/-1}
+  .splash-bag{width:108px}
+  .splash-name{width:118px}
 }
 @media (max-width:360px){
   .top-user{display:none}
-  .logo-words{display:none}
   .hero .btn-lg{padding-inline:12px;font-size:calc(15px*var(--fs))}
 }
 @media (max-width:899px) and (max-height:720px){
@@ -794,3 +809,7 @@ aside.panel{position:sticky;top:100px}
 .sa-f input{border-width:2px}
 .sa-tabs button{border-radius:0}
 .sa-btn{border-radius:0}
+
+/* ---------- photos are shown whole ----------
+   A photo from the shop is shown whole, never cut to fill: the posts and the game cases on the home page too (Jafar, 27 Dec 2026). Never bring `object-fit: cover` back for a photo from the shop. */
+.posts .post img,.case-pic{object-fit:contain}
